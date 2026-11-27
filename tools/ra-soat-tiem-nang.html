@@ -33,9 +33,19 @@
     #minutes-doc p { margin: 3pt 0; text-align: justify; }
     #minutes-doc .landscape { page: land; break-before: page; font-size: 12pt; }
     #minutes-doc .land-block { break-inside: avoid; margin-bottom: 14pt; }
-    #minutes-doc table.grid { border-collapse: collapse; width: 100%; }
-    #minutes-doc table.grid th, #minutes-doc table.grid td { border: 1px solid #000; padding: 2pt 4pt; vertical-align: middle; }
-    #minutes-doc table.grid thead { display: table-header-group; }
+    /* Bảng trong biên bản luôn hiển thị dạng bảng, không bị CSS giao diện (Tailwind) ghi đè */
+    #minutes-doc table { display: table !important; border-collapse: collapse; }
+    #minutes-doc thead { display: table-header-group !important; }
+    #minutes-doc tbody { display: table-row-group !important; }
+    #minutes-doc tr { display: table-row !important; }
+    #minutes-doc th, #minutes-doc td { display: table-cell !important; }
+    #minutes-doc th { font-weight: bold; }
+    #minutes-doc b, #minutes-doc strong { font-weight: bold !important; }
+    #minutes-doc i { font-style: italic; }
+    #minutes-doc table.bb-table { width: 99.5% !important; box-sizing: content-box; }
+    #minutes-doc { padding-right: 2px; box-sizing: border-box; }
+    #minutes-doc table.bb-table th, #minutes-doc table.bb-table td { border: 1px solid #000; padding: 2pt 4pt; vertical-align: middle; }
+    #minutes-doc table.bb-table thead { display: table-header-group; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
@@ -2025,8 +2035,8 @@
         ['2', 'Lao động thử việc'], ['3', 'Lao động học nghề, thực tập, khoán việc'], ['4', 'HĐLĐ dưới 01 tháng'], ['5', 'Đã tham gia BHXH tại đơn vị khác'],
         ['IV', 'Số lao động thuộc diện tham gia BHXH bắt buộc còn phải tham gia (= Mục 2 phần II)', true]
       ];
-      const summary = `<table class="grid" style="border-collapse:collapse;width:100%;font-size:12pt;">
-        <tr><th style="${C2}width:8%">TT</th><th style="${C2}">Chỉ tiêu</th><th style="${C2}width:12%">người</th><th style="${C2}width:18%">Ghi chú</th></tr>
+      const summary = `<table class="bb-table" style="border-collapse:collapse;width:100%;font-size:12pt;">
+        <tr><th style="${C2}font-weight:bold;width:8%">TT</th><th style="${C2}font-weight:bold;">Chỉ tiêu</th><th style="${C2}font-weight:bold;width:12%">người</th><th style="${C2}font-weight:bold;width:18%">Ghi chú</th></tr>
         ${summaryRows.map(r => `<tr><td style="${C2}${r[2] ? 'font-weight:bold;' : ''}">${r[0]}</td><td style="${B}${r[2] ? 'font-weight:bold;' : ''}">${r[1]}</td><td style="${C2}"></td><td style="${B}"></td></tr>`).join('')}
       </table>`;
 
@@ -2108,8 +2118,8 @@
       const blankRows = (n, cols) => Array.from({ length: n }, (_, i) => `<tr><td style="${C2}">${i + 1}</td>${Array.from({ length: cols - 1 }, () => `<td style="${B}">&nbsp;</td>`).join('')}</tr>`).join('');
       const nsCells = r => `<td style="${C2}">${r.gioiTinh === 'NAM' ? esc(r.ngaySinh) : ''}</td><td style="${C2}">${r.gioiTinh === 'NU' ? esc(r.ngaySinh) : ''}</td>`;
       const nsNote = r => (!r.gioiTinh && r.ngaySinh ? '; Ngày sinh ' + esc(r.ngaySinh) + ' (chưa rõ giới tính)' : '');
-      const tbl = (head, body) => `<table class="grid" style="border-collapse:collapse;width:100%;font-size:11pt;"><thead style="text-align:center;">${head}</thead><tbody>${body}</tbody></table>`;
-      const th = (t, attrs) => `<th ${attrs || ''} style="${C2}">${t}</th>`;
+      const tbl = (head, body) => `<table class="bb-table" style="border-collapse:collapse;width:100%;font-size:11pt;"><thead style="text-align:center;">${head}</thead><tbody>${body}</tbody></table>`;
+      const th = (t, attrs) => `<th ${attrs || ''} style="${C2}font-weight:bold;">${t}</th>`;
       const idxRow = arr => `<tr>${arr.map(c => `<th style="${C2}font-weight:normal;">${c}</th>`).join('')}</tr>`;
 
       const bang1 = tbl(
