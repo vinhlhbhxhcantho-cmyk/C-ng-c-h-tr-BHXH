@@ -1,18 +1,9 @@
 (function () {
-  const BANKS = [
-    { name: 'Agribank, CN Cần Thơ II', account: '1890202916015' },
-    { name: 'BIDV, CN Cần Thơ', account: '7419842015' },
-    { name: 'VietinBank, CN Tây Cần Thơ', account: '916015000002' },
-    { name: 'Kho bạc Nhà nước', account: '3743.0.1056714.92008' },
-  ];
-  const ACCOUNT_NAME = 'BAO HIEM XA HOI THANH PHO CAN THO';
-
   const form = document.getElementById('lookup-form');
   const kySelect = document.getElementById('ky');
   const submitBtn = document.getElementById('submit-btn');
   const errorMsg = document.getElementById('error-msg');
   const resultCard = document.getElementById('result-card');
-  const bankSelect = document.getElementById('bank-select');
   const captchaImage = document.getElementById('captcha-image');
   const captchaInput = document.getElementById('captcha-input');
   const captchaRefreshBtn = document.getElementById('captcha-refresh');
@@ -74,16 +65,6 @@
     }
   }
 
-  function populateBankSelect() {
-    bankSelect.innerHTML = '';
-    BANKS.forEach((bank, idx) => {
-      const opt = document.createElement('option');
-      opt.value = String(idx);
-      opt.textContent = `${bank.name} — ${bank.account}`;
-      bankSelect.appendChild(opt);
-    });
-  }
-
   function renderPayment(donVi) {
     const paidUpNote = document.getElementById('paid-up-note');
     const paymentSection = document.getElementById('payment-section');
@@ -98,17 +79,7 @@
 
     document.getElementById('pay-so-tien-hienthi').textContent = formatMoney(donVi.soCuoiKy);
     document.getElementById('pay-so-tien-raw').textContent = String(Math.round(donVi.soCuoiKy));
-    document.getElementById('pay-ten-tk').textContent = ACCOUNT_NAME;
-
-    updateBankDetails(donVi);
-  }
-
-  function updateBankDetails(donVi) {
-    const bank = BANKS[Number(bankSelect.value)];
-    const noiDung = `+BHXH+103+00+${donVi.maDonVi}+09200+dong BHXH`;
-
-    document.getElementById('pay-so-tk').textContent = `${bank.account} (${bank.name})`;
-    document.getElementById('pay-noi-dung').textContent = noiDung;
+    document.getElementById('pay-noi-dung').textContent = `+BHXH+103+00+${donVi.maDonVi}+09200+dong BHXH`;
   }
 
   function renderResult(donVi) {
@@ -168,10 +139,6 @@
 
   captchaRefreshBtn.addEventListener('click', loadCaptcha);
 
-  bankSelect.addEventListener('change', () => {
-    if (currentResult) updateBankDetails(currentResult);
-  });
-
   document.querySelectorAll('.copy-btn').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const targetId = btn.getAttribute('data-copy-target');
@@ -191,7 +158,6 @@
     });
   });
 
-  populateBankSelect();
   loadKyOptions();
   loadCaptcha();
 })();
